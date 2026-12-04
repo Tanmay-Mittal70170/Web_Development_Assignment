@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <div id="container">
+        <h2>Welcome To ToDo Application</h2>
+        <p>One Application to Manage Todos and your Productivity</p>
+        <hr>
+
+        <form action="post" id="task_form">
+            <input type="text" name="task" placeholder="Enter Task" required>
+            <select name="priority">
+                <option value="Priority">Priority</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <input type="submit" value="Add Todo">
+        </form>
+
+        <!-- Table to show all todo list -->
+
+        <Table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Task</th>
+                    <th>Priority</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="all-todos">
+                <!-- adding the data using javascript -->
+
+
+            </tbody>
+        </Table>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
