@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration Form</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"] {
+            width: auto;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #submitBtn {
+            background-color: green;
+            color: white;
+        }
+
+        #resetBtn {
+            background-color: red;
+            color: white;
+        }
+
+        #clearBtn {
+            background-color: orange;
+            color: white;
+            margin-left: 5px;
+        }
+
+        #output {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #eeeeee;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Registration</h1>
+
+        <form id="studentForm">
+
+            <label>Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label>Roll Number:</label>
+            <input type="text" id="roll" placeholder="Enter roll number" required>
+
+            <label>Email:</label>
+            <input type="email" id="email" placeholder="Enter email" required>
+
+            <label>Phone:</label>
+            <input type="tel" id="phone" placeholder="Enter phone number" required>
+
+            <label>Gender:</label>
+
+            <input type="radio" name="gender" value="Male">
+            Male
+
+            <input type="radio" name="gender" value="Female">
+            Female
+
+            <label>Branch:</label>
+
+            <select id="branch" required>
+
+                <option value="">Select Branch</option>
+
+                <option value="CSE">
+                    CSE
+                </option>
+
+                <option value="CSE AI/ML">
+                    CSE AI/ML
+                </option>
+
+                <option value="ECE">
+                    ECE
+                </option>
+
+                <option value="ME">
+                    Mechanical
+                </option>
+
+            </select>
+
+            <label>Address:</label>
+
+            <textarea
+                id="address"
+                rows="4"
+                placeholder="Enter your address"
+                required>
+            </textarea>
+
+
+            <button type="submit" id="submitBtn">
+                Submit
+            </button>
+
+            <button type="reset" id="resetBtn">
+                Reset
+            </button>
+
+            <button type="button" id="clearBtn">
+                Clear Saved Data
+            </button>
+
+        </form>
+
+
+        <div id="output"></div>
+
+    </div>
+
+
+    <script>
+
+        // =========================================
+        // FORM SUBMIT
+        // =========================================
+
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+
+            // Prevent page refresh
+            event.preventDefault();
+
+
+            // Get values from input fields
+
+            let name = document.getElementById("name").value;
+
+            let roll = document.getElementById("roll").value;
+
+            let email = document.getElementById("email").value;
+
+            let phone = document.getElementById("phone").value;
+
+            let branch = document.getElementById("branch").value;
+
+            let address = document.getElementById("address").value;
+
+
+            // Get selected gender
+
+            let gender = document.querySelector(
+                'input[name="gender"]:checked'
+            );
+
+
+            if (gender) {
+
+                gender = gender.value;
+
+            } else {
+
+                gender = "Not Selected";
+
+            }
+
+
+            // =========================================
+            // CREATE OBJECT
+            // =========================================
+
+            let student = {
+
+                name: name,
+
+                roll: roll,
+
+                email: email,
+
+                phone: phone,
+
+                gender: gender,
+
+                branch: branch,
+
+                address: address
+
+            };
+
+
+            // =========================================
+            // SAVE DATA IN LOCAL STORAGE
+            // =========================================
+
+            localStorage.setItem(
+                "studentData",
+                JSON.stringify(student)
+            );
+
+
+            // =========================================
+            // DISPLAY DATA
+            // =========================================
+
+            displayStudent(student);
+
+        });
+
+
+
+        // =========================================
+        // DISPLAY FUNCTION
+        // =========================================
+
+        function displayStudent(student) {
+
+            document.getElementById("output").innerHTML = `
+
+                <h2>Student Details</h2>
+
+                <p>
+                    <b>Name:</b> ${student.name}
+                </p>
+
+                <p>
+                    <b>Roll Number:</b> ${student.roll}
+                </p>
+
+                <p>
+                    <b>Email:</b> ${student.email}
+                </p>
+
+                <p>
+                    <b>Phone:</b> ${student.phone}
+                </p>
+
+                <p>
+                    <b>Gender:</b> ${student.gender}
+                </p>
+
+                <p>
+                    <b>Branch:</b> ${student.branch}
+                </p>
+
+                <p>
+                    <b>Address:</b> ${student.address}
+                </p>
+
+            `;
+
+        }
+
+
+
+        // =========================================
+        // GET DATA FROM LOCAL STORAGE
+        // =========================================
+
+        let savedData = localStorage.getItem("studentData");
+
+
+        if (savedData) {
+
+            // Convert JSON string into object
+
+            let student = JSON.parse(savedData);
+
+
+            // Display saved data
+
+            displayStudent(student);
+
+        }
+
+
+
+        // =========================================
+        // CLEAR LOCAL STORAGE
+        // =========================================
+
+        document.getElementById("clearBtn").addEventListener(
+            "click",
+            function() {
+
+                // Remove saved data
+
+                localStorage.removeItem("studentData");
+
+
+                // Clear output
+
+                document.getElementById("output").innerHTML = "";
+
+
+                // Clear form
+
+                document.getElementById("studentForm").reset();
+
+
+                alert("Saved data has been cleared!");
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
